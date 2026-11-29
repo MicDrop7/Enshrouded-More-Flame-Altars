@@ -1,11 +1,13 @@
-MORE FLAME ALTARS 1.0.0 - Enshrouded mod
+MORE FLAME ALTARS 1.1.0 - Enshrouded mod
 
 Raises how many Flame Altars you can place. The game allows 16 at the highest
 Flame level; with this mod you choose the limit (up to 255).
+New in 1.1.0: make each altar's build area bigger (optional, off by default).
 
-The mod has two parts, and both are needed:
-  mods\more-flame-altars\     data patch: sets the limit per Flame level (config.txt)
+The mod has two parts, and both are needed for more than 16 altars:
+  mods\more-flame-altars\     data patch: sets the limit and the build area (config.txt)
   Scripts\MoreFlameAltars.asi plugin: removes the game's built-in cap of 16
+The build area needs only the data patch.
 
 REQUIRES
   Enshrouded Mod Loader (EML) by brabb3l, for the data patch.
@@ -21,19 +23,33 @@ INSTALL
     (dbghelp.dll) AND the Ultimate ASI Loader (dinput8.dll) next to
     enshrouded_server.exe; without the ASI Loader the limit stays at 16.
   Use the SAME config.txt on the server/host and on every player's game.
+  Updating from 1.0.0: replace the files. Your config.txt gets the two new
+    build area settings; copy your own values back if you changed them.
 
 SETTINGS (mods\more-flame-altars\config.txt)
   enabled=true                  master switch
   maxAltars=32                  limit at the highest Flame level (-1 = game's 16, 1..255)
   extraAltarsPerFlameLevel=0    added to the limit at every Flame level (0..255)
+  buildAreaScale=1.0            build area width and depth, as a multiplier (0.1..10)
+  buildAreaHeightScale=1.0      build area height, as a multiplier (0.1..10)
+
+  Build area: the game's sizes are 40, 80, 120, 160 and 160 for altar levels
+  1 to 5 (the same in every direction). The scale applies to every altar,
+  including the ones you already placed. Each size stays at 255 or below,
+  because the altar menu cannot show more (so at 2.0, levels 4 and 5 get 255).
+  Bigger areas can overlap neighbouring bases; place altars with care.
 
   Restart the game / server after a change. Check the logs:
   logs\<date>.eml.log      [More Flame Altars] ... altars per Flame level [...] -> [...]
+                           [More Flame Altars] build area per altar level ... -> [...]
   more-flame-altars.log    altar limit cap raised from 16 to 255
-  (game folder, or the server folder; with Kiln the data line is in kiln\logs\eml.log)
+  (game folder, or the server folder; with Kiln the data lines are in kiln\logs\eml.log)
 
 UNINSTALL
   Delete both parts. Altars you already placed above the normal limit stay,
   but you cannot place new ones until you are below the limit again.
+  Build areas go back to the game's size. What happens to buildings outside
+  the normal area is not tested: back up your save before you remove the mod
+  or lower buildAreaScale.
 
 Licence: MIT (see licences/).
