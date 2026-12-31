@@ -1,9 +1,9 @@
 # More Flame Altars
 
-**Version 1.1.0** · Enshrouded Mod Loader (Lua) + native plugin · Downloads:
-[more-flame-altars-1.1.0.zip](more-flame-altars-1.1.0.zip) (players, hosts, servers without Kiln) ·
-[more-flame-altars-server-kiln-1.1.0.zip](more-flame-altars-server-kiln-1.1.0.zip) (Kiln servers)
-(or from [Releases](https://github.com/MicDrop7/Enshrouded-More-Flame-Altars/releases/tag/v1.1.0))
+**Version 1.1.1** · Enshrouded Mod Loader (Lua) + native plugin · Downloads:
+[more-flame-altars-1.1.1.zip](more-flame-altars-1.1.1.zip) (players, hosts, servers without Kiln) ·
+[more-flame-altars-server-kiln-1.1.1.zip](more-flame-altars-server-kiln-1.1.1.zip) (Kiln servers)
+(or from [Releases](https://github.com/MicDrop7/Enshrouded-More-Flame-Altars/releases/tag/v1.1.1))
 
 ## What it does
 
@@ -55,7 +55,7 @@ shows the same limit.
 
 ### Solo, or hosting a co-op world
 
-1. Extract `more-flame-altars-1.1.0.zip` into the game folder (the one with `enshrouded.exe`), so you have:
+1. Extract `more-flame-altars-1.1.1.zip` into the game folder (the one with `enshrouded.exe`), so you have:
    ```
    ...\steamapps\common\Enshrouded\mods\more-flame-altars\mod.json
    ...\steamapps\common\Enshrouded\Scripts\MoreFlameAltars.asi
@@ -67,13 +67,13 @@ Friends who join your world should install the mod too, with the same `config.tx
 ### Dedicated server with Kiln
 
 1. Stop the server and back up its savegame folder.
-2. Extract `more-flame-altars-server-kiln-1.1.0.zip` into the server folder (the one with `enshrouded_server.exe`):
+2. Extract `more-flame-altars-server-kiln-1.1.1.zip` into the server folder (the one with `enshrouded_server.exe`):
    ```
    <server>\mods\more-flame-altars\mod.json
    <server>\kiln\native\MoreFlameAltars\MoreFlameAltars.dll
    ```
 3. Edit `config.txt` if you want, then start the server. Kiln loads the plugin by itself.
-4. Each player installs `more-flame-altars-1.1.0.zip` in their own game, with the same `config.txt`.
+4. Each player installs `more-flame-altars-1.1.1.zip` in their own game, with the same `config.txt`.
 
 ### Dedicated server without Kiln
 
@@ -81,7 +81,7 @@ The server needs both loaders next to `enshrouded_server.exe`: EML (`dbghelp.dll
 (`dinput8.dll`).
 
 1. Stop the server and back up its savegame folder.
-2. Extract `more-flame-altars-1.1.0.zip` (the players zip) into the server folder:
+2. Extract `more-flame-altars-1.1.1.zip` (the players zip) into the server folder:
    ```
    <server>\mods\more-flame-altars\mod.json
    <server>\Scripts\MoreFlameAltars.asi
@@ -103,7 +103,10 @@ ASI Loader the plugin cannot load, and the limit stays at 16. Ask your host, or 
 | `buildAreaHeightScale` | build area height, as a multiplier, 0.1 to 10. Ships as `1.0`. |
 
 The game's build areas are 40, 80, 120, 160 and 160 for altar levels 1 to 5, the same in every direction. Each size
-stays at **255 or below**, because the altar menu cannot show more, so at `2.0` levels 4 and 5 get 255. Bigger areas
+stays at **240 or below**: the game saves at most 16×16×16 terrain chunks per altar, so a larger area loses built
+terrain every time the game saves (1.1.0 allowed 255; found by Mercelin76, fixed in 1.1.1). Above `1.5`, levels 4 and
+5 stay at 240; at `2.0`, levels 3 to 5 are all 240. If you lost part of a base with 1.1.0, load a save from before the
+loss with 1.1.1 installed, then save again. Bigger areas
 can overlap neighbouring bases, including other players' bases on a server; place altars with care. The build area
 needs only the data mod, not the plugin.
 
@@ -125,11 +128,11 @@ values back if you changed them.
 - In game, open the Flame menu: **Altar activation capacity** shows your new limit at the highest Flame level.
 - `more-flame-altars.log` next to the game or server `.exe`:
   ```
-  More Flame Altars plugin 1.1.0: altar limit cap raised from 16 to 255 at exe+0x...
+  More Flame Altars plugin 1.1.1: altar limit cap raised from 16 to 255 at exe+0x...
   ```
 - The newest file in the `logs` folder (on Kiln: `kiln\logs\eml.log`):
   ```
-  [More Flame Altars] v1.1.0 on client: altars per Flame level [...,15,16,16,...] -> [...,15,32,32,...] | tables changed=1 failed=0
+  [More Flame Altars] v1.1.1 on client: altars per Flame level [...,15,16,16,...] -> [...,15,32,32,...] | tables changed=1 failed=0
   [More Flame Altars] build area per altar level (scale 2, height 1): [0x0x0, 40x40x40, ...] -> [0x0x0, 80x40x80, ...] | tables changed=1 failed=0
   ```
 - In game, the build area border around your altars is bigger, and you can build past the old edge.
@@ -153,6 +156,7 @@ your save** before you remove the mod or lower `buildAreaScale`.
 - Kiln by Frostdev: for Kiln servers, not included.
 - Auto Loot Plus by Dellemann: the settings reader and helper functions follow its code patterns. MIT License (the
   licence names the author as "cw"); the licence text is in `licences\MIT LICENSE.txt` in the zip.
+- Tallz819 suggested bigger build areas (1.1.0); Mercelin76 found the 240 limit (1.1.1).
 
 ---
 

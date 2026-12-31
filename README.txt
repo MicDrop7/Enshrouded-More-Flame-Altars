@@ -1,8 +1,11 @@
-MORE FLAME ALTARS 1.1.0 - Enshrouded mod
+MORE FLAME ALTARS 1.1.1 - Enshrouded mod
 
 Raises how many Flame Altars you can place. The game allows 16 at the highest
 Flame level; with this mod you choose the limit (up to 255).
-New in 1.1.0: make each altar's build area bigger (optional, off by default).
+1.1.0 added bigger build areas (optional, off by default).
+New in 1.1.1: build area sizes are capped at 240 instead of 255. Above 240 the
+game cannot save all of an altar's terrain, and parts of your base can vanish
+when the game saves (thanks to Mercelin76 for finding this).
 
 The mod has two parts, and both are needed for more than 16 altars:
   mods\more-flame-altars\     data patch: sets the limit and the build area (config.txt)
@@ -23,8 +26,7 @@ INSTALL
     (dbghelp.dll) AND the Ultimate ASI Loader (dinput8.dll) next to
     enshrouded_server.exe; without the ASI Loader the limit stays at 16.
   Use the SAME config.txt on the server/host and on every player's game.
-  Updating from 1.0.0: replace the files. Your config.txt gets the two new
-    build area settings; copy your own values back if you changed them.
+  Updating: replace the files and copy your own config.txt values back.
 
 SETTINGS (mods\more-flame-altars\config.txt)
   enabled=true                  master switch
@@ -35,8 +37,12 @@ SETTINGS (mods\more-flame-altars\config.txt)
 
   Build area: the game's sizes are 40, 80, 120, 160 and 160 for altar levels
   1 to 5 (the same in every direction). The scale applies to every altar,
-  including the ones you already placed. Each size stays at 255 or below,
-  because the altar menu cannot show more (so at 2.0, levels 4 and 5 get 255).
+  including the ones you already placed. Each size stays at 240 or below,
+  because the game saves at most 16x16x16 terrain chunks per altar: a larger
+  area loses built terrain every time the game saves. So above 1.5, levels 4
+  and 5 stay at 240 (at 2.0, levels 3 to 5 are all 240).
+  If you used 1.1.0 with a scale above 1.5 and lost parts of a base: load a
+  save from before the loss with 1.1.1 installed, then save again.
   Bigger areas can overlap neighbouring bases; place altars with care.
 
   Restart the game / server after a change. Check the logs:
